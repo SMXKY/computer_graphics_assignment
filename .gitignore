@@ -10,3 +10,5 @@ __pycache__/
 
 # Generated pictures (we can re-create them by running the programs)
 output/
+
+.venv/
