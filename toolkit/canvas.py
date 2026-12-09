@@ -11,6 +11,11 @@ class Canvas:
         self.img = Image.new("RGB", (width, height), color=background)
     
     def set_pixel(self, x, y, colour):
+        if y > self.height-1 or y < 0:
+            return
+        elif x > self.width-1 or x < 0:
+            return
+        
         new_y = (self.height - 1) - y
         self.img.putpixel((x, new_y), colour)
         
