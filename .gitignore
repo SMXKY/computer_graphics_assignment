@@ -1,0 +1,12 @@
+# Personal study notes / decision log (kept out of the repo on purpose)
+LEARNING_NOTES.md
+
+# Earlier example code written by Claude, kept only for peeking when stuck
+_claude_reference/
+
+# Python cache files (created automatically when Python runs)
+__pycache__/
+*.pyc
+
+# Generated pictures (we can re-create them by running the programs)
+output/
