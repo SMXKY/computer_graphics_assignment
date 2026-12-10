@@ -15,7 +15,3 @@ def draw_bresenham_line(x1, y1, x2, y2, canvas:Canvas):
 img = Canvas(400, 400, WHITE)
 draw_bresenham_line(0, 0, 399, 399, img)
 img.save("output/line.png")
-
-small = Canvas(8, 5, WHITE)
-draw_bresenham_line(1, 1, 6, 3, small)
-small.save("output/line_check.png")
