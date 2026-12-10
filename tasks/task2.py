@@ -9,8 +9,10 @@ Outputs (in output/):
 
 import os
 
-from toolkit.canvas import Canvas, WHITE, RED, BLUE, GREEN, BLACK
-from toolkit.ellipse import ellipse_points, first_quadrant, draw_ellipse, draw_circle, midpoint_circle_points
+from toolkit.canvas import Canvas, WHITE, RED, BLUE, GREEN, BLACK, ORANGE
+from toolkit.ellipse import (ellipse_points, first_quadrant, draw_ellipse, draw_circle,
+                             draw_filled_circle, midpoint_circle_points)
+from toolkit.transform import translate, rotate, compose, apply, apply_all
 
 
 def assignment_test():
@@ -43,9 +45,27 @@ def circle_check():
     img.save("output/task2_circle_check.png")
 
 
+def atom():
+    img = Canvas(400, 400, WHITE)
+    orbit = ellipse_points(0, 0, 170, 55)            # one ellipse centred on (0, 0)
+    for angle, colour in [(0, RED), (60, BLUE), (120, GREEN)]:
+        # Rotate every plotted point about the origin, then move it to the centre (200, 200)
+        M = compose(translate(200, 200), rotate(angle))
+        for (x, y) in apply_all(M, orbit):
+            img.set_pixel(round(x), round(y), colour)
+        # One electron on each orbit, at the right-hand end of the ellipse before rotation.
+        # It must NOT be the orbit's colour: its centre lies on the orbit line, and the seed
+        # fill would think that pixel is already filled and stop at once.
+        (ex, ey) = apply(M, (170, 0))
+        draw_filled_circle(round(ex), round(ey), 7, img, ORANGE)
+    draw_filled_circle(200, 200, 22, img, BLACK)     # nucleus: our ellipse + our seed fill
+    img.save("output/task2_atom.png")
+
+
 if __name__ == "__main__":
     os.makedirs("output", exist_ok=True)
     assignment_test()
     ellipses()
     circle_check()
+    atom()
     print("Task 2 images saved in output/")

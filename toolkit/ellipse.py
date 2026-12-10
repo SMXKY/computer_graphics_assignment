@@ -69,6 +69,13 @@ def draw_circle(xc, yc, r, canvas:Canvas, colour=RED):
     draw_ellipse(xc, yc, r, r, canvas, colour)
 
 
+def draw_filled_circle(xc, yc, r, canvas:Canvas, colour=RED):
+    # Outline with our ellipse, then our span seed fill from the centre (boundary = same colour)
+    from toolkit.fill import span_seed_fill
+    draw_circle(xc, yc, r, canvas, colour)
+    span_seed_fill(xc, yc, colour, colour, canvas)
+
+
 def midpoint_circle_points(xc, yc, r):
     """The lecturer's midpoint CIRCLE algorithm (notes p.7-9), eight-way symmetry.
     Only used to check that our ellipse with rx = ry gives the same circle."""
