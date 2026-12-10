@@ -16,12 +16,12 @@ from toolkit.canvas import Canvas, WHITE
 from toolkit.lines import draw_bresenham_line
 
 
-def drawn_pixels(x1, y1, x2, y2, size=40, offset=20):
+def drawn_pixels(x1, y1, x2, y2, size=40, offset=20, **style):
     """Draw one line on a blank canvas and return the set of coloured (x, y) pixels,
     in OUR y-up coordinates. `offset` moves the line into the middle of the canvas
-    so lines going left/down stay on the image."""
+    so lines going left/down stay on the image. `style` = pattern=..., width=..."""
     c = Canvas(size, size, WHITE)
-    draw_bresenham_line(x1 + offset, y1 + offset, x2 + offset, y2 + offset, c)
+    draw_bresenham_line(x1 + offset, y1 + offset, x2 + offset, y2 + offset, c, **style)
     pixels = set()
     for x in range(size):
         for y in range(size):
@@ -62,6 +62,36 @@ class TestBresenham(unittest.TestCase):
         self.assertEqual(drawn_pixels(0, 0, 3, 0), {(0, 0), (1, 0), (2, 0), (3, 0)})  # horizontal
         self.assertEqual(drawn_pixels(0, 0, 0, -2), {(0, 0), (0, -1), (0, -2)})   # vertical, down
         self.assertEqual(drawn_pixels(0, 0, 3, 3), {(0, 0), (1, 1), (2, 2), (3, 3)})  # 45 degrees
+
+
+class TestLineStyles(unittest.TestCase):
+    """Task 1.3: bit-pattern dashes and thick lines."""
+
+    def test_dashed_pattern(self):
+        # "11110000": 4 pixels on, 4 off, repeating -> x = 0..3 and 8..11 on a 0..15 line
+        pts = drawn_pixels(0, 0, 15, 0, pattern="11110000")
+        self.assertEqual(sorted(x for x, y in pts), [0, 1, 2, 3, 8, 9, 10, 11])
+
+    def test_dotted_pattern(self):
+        pts = drawn_pixels(0, 0, 0, 6, pattern="10")          # vertical, every other pixel
+        self.assertEqual(sorted(y for x, y in pts), [0, 2, 4, 6])
+
+    def test_thick_gentle_line_uses_vertical_spans(self):
+        pts = drawn_pixels(0, 0, 5, 0, width=3)
+        self.assertEqual(pts, {(x, y) for x in range(6) for y in (-1, 0, 1)})
+
+    def test_thick_steep_line_uses_horizontal_spans(self):
+        pts = drawn_pixels(0, 0, 0, 5, width=3)
+        self.assertEqual(pts, {(x, y) for x in (-1, 0, 1) for y in range(6)})
+
+    def test_width_one_is_the_plain_line(self):
+        self.assertEqual(drawn_pixels(0, 0, 9, 4, width=1), drawn_pixels(0, 0, 9, 4))
+
+    def test_thick_line_has_width_pixels_per_step(self):
+        # Every column of a thick gentle line has exactly `width` pixels
+        pts = drawn_pixels(0, 0, 12, 5, width=5)
+        for x in range(13):
+            self.assertEqual(len([p for p in pts if p[0] == x]), 5)
 
 
 if __name__ == "__main__":
