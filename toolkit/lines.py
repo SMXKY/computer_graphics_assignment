@@ -13,25 +13,18 @@ def draw_line_simple(x1, y1, x2, y2, canvas:Canvas):
     canvas.set_pixel(x2, y2, RED)
 
 def draw_bresenham_line(x1, y1, x2, y2, canvas:Canvas, colour=RED, show_steps=False):
-    # 1. Distances are always POSITIVE, so p works the same in every direction
     dx = abs(x2 - x1)
     dy = abs(y2 - y1)
 
-    # 2. Which way do we step? +1 = right/up, -1 = left/down
     sx = 1 if x2 >= x1 else -1
     sy = 1 if y2 >= y1 else -1
 
     x = x1
     y = y1
 
-    if show_steps:
-        print(f"dx = {dx}, dy = {dy}, sx = {sx}, sy = {sy}")
-        print("  x   y    p")
-
     if dx >= dy:
-        # GENTLE line (|slope| <= 1): x moves EVERY step, y only sometimes
         p = 2*dy - dx
-        for i in range(dx + 1):            # dx + 1 pixels, end point included
+        for i in range(dx + 1):            
             canvas.set_pixel(x, y, colour)
             if show_steps:
                 print(f"{x:3} {y:3} {p:4}")
@@ -42,10 +35,8 @@ def draw_bresenham_line(x1, y1, x2, y2, canvas:Canvas, colour=RED, show_steps=Fa
                 p = p + ((2*dy) - (2*dx))
             x = x + sx
     else:
-        # STEEP line (|slope| > 1): same thing with x and y swapped,
-        # y moves EVERY step, x only sometimes
         p = 2*dx - dy
-        for i in range(dy + 1):            # dy + 1 pixels, end point included
+        for i in range(dy + 1):            
             canvas.set_pixel(x, y, colour)
             if show_steps:
                 print(f"{x:3} {y:3} {p:4}")
