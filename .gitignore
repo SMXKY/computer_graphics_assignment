@@ -9,6 +9,6 @@ __pycache__/
 *.pyc
 
 # Generated pictures (we can re-create them by running the programs)
-output/
+# output/
 
 .venv/
